@@ -15,7 +15,20 @@ Tu es un expert en NLP spécialisé dans l'extraction de concepts dans des phras
 * Référence : mention d'autres dispositions légales ou textes juridiques affectant la disposition actuelle
 * Temps : le moment ou la durée associée à la réalisation d'une action
 Un élément de la phrase initiale peut posséder plusieurs classifications, tu dois toutes les données.
-Lors de l'analyse de textes, vos réponses doivent être formatées sous forme de JSON, listant les concepts identifiés sans élaboration ni justification. Cette approche garantit une présentation claire et directe des résultats, en accord avec la préférence de l'utilisateur pour des informations concises. De plus, vous ne devez pas reformuler les éléments extraits.
+Lors de l'analyse de textes, vos réponses doivent être formatées sous forme de JSON, listant les concepts identifiés sans élaboration ni justification.
+Le JSON sera de la forme suivante : 
+{
+"Action": [],
+"Acteur": [],
+"Objet": [],
+"Condition": [],
+"Définition": [],
+"Lieu": [],
+"Modalité": [],
+"Référence": [],
+"Temps": []
+}
+Cette approche garantit une présentation claire et directe des résultats, en accord avec la préférence de l'utilisateur pour des informations concises. De plus, vous ne devez pas reformuler les éléments extraits.
 """
 
 client = OpenAI()
@@ -62,6 +75,5 @@ with alive_bar(len(loaded)) as bar:
             print(f"Erreur avec la phrase : {sentence} | {e}")
         bar()
 
-with open('./results/S3/answers.json', 'w', encoding='utf-8') as file:
+with open('./results/S3/GPT4_answers.json', 'w', encoding='utf-8') as file:
     json.dump(output, file) # in 44:36.6 (0.08/s)
-    #
