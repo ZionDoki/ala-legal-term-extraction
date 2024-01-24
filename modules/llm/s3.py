@@ -33,7 +33,7 @@ Cette approche garantit une présentation claire et directe des résultats, en a
 
 client = OpenAI()
 
-with open('./data/dataQS.json', 'r', encoding='utf-8') as file:
+with open('./data/evalQS.json', 'r', encoding='utf-8') as file:
     loaded = json.load(file)
 
 output = {}
