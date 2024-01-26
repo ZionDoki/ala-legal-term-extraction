@@ -4,15 +4,15 @@ import torch
 import transformers
 import bitsandbytes, flash_attn
 
-model_id = "../../models/Mixtral-8x7B-Instruct-v0.1"
+model_id = "../../models/Mistral-7B-Instruct-v0.2"
 
 model = transformers.AutoModelForCausalLM.from_pretrained(
     model_id,
     #torch_dtype=torch.float16,
     device_map="auto",
-    load_in_8bit=True,
-    load_in_4bit=False,
-    attn_implementation="flash_attention_2"
+    load_in_8bit=False,
+    load_in_4bit=True,
+    #attn_implementation="flash_attention_2"
 )
 model.eval()
 
@@ -32,6 +32,13 @@ generate_text = transformers.pipeline(
 )
 
 inst = """
+Tu es un expert en NLP spécialisé dans l'extraction de concepts dans des phrases. 
+ Ces concepts comprennent l'Action, l'Acteur, l'Objet, la Condition, la Définition, le Lieu, la Modalité, la Référence et le Temps. Ces concepts prennent les définitions suivantes : 
+* Action : le fait de faire quelque chose
+* Acteur : une entité qui a la capacité d'agir
+* Objet : élément physique fabriqué par l'homme et impliqué dans une action
+* Condition : une contrainte énonçant les propriétés qui doivent être respectées
+* Définition : disposition juridique définissant le sens des concepts
 Tu es un expert en NLP spécialisé dans l'extraction de concepts dans des phrases. 
  Ces concepts comprennent l'Action, l'Acteur, l'Objet, la Condition, la Définition, le Lieu, la Modalité, la Référence et le Temps. Ces concepts prennent les définitions suivantes : 
 * Action : le fait de faire quelque chose
@@ -65,7 +72,7 @@ def instruction_format(sys_message: str, query: str):
     return f'<s> [INST] {sys_message} [/INST]\nUser: {query}\nAssistant: '
 
 
-with open('../../data/evalQS.json', 'r', encoding='utf-8') as file:
+with open('../../../data/evalQS.json', 'r', encoding='utf-8') as file:
     loaded = json.load(file)
 
 input = []
@@ -85,5 +92,5 @@ for sentence in loaded:
     i += 1
 
 
-with open('../../results/S4/MIXTRAL_raw_answers.json', 'w', encoding='utf-8') as file:
+with open('../../results/Mistral-7b/MISTRAL_zero_shot_raw_answers.json', 'w', encoding='utf-8') as file:
     json.dump(output, file)  # in 44:36.6 (0.08/s)
