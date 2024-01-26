@@ -27,7 +27,7 @@ generate_text = transformers.pipeline(
     temperature=0.5,  # 'randomness' of outputs, 0.0 is the min and 1.0 the max
     top_p=0.15,  # select from top tokens whose probability add up to 15%
     top_k=0,  # select from top 0 tokens (because zero, relies on top_p)
-    max_new_tokens=4096,  # max number of tokens to generate in the output
+    max_new_tokens=2048,  # max number of tokens to generate in the output
     repetition_penalty=1.0  # if output begins repeating increase
 )
 
