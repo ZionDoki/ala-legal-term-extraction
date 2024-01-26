@@ -39,6 +39,13 @@ Tu es un expert en NLP spécialisé dans l'extraction de concepts dans des phras
 * Objet : élément physique fabriqué par l'homme et impliqué dans une action
 * Condition : une contrainte énonçant les propriétés qui doivent être respectées
 * Définition : disposition juridique définissant le sens des concepts
+Tu es un expert en NLP spécialisé dans l'extraction de concepts dans des phrases. 
+ Ces concepts comprennent l'Action, l'Acteur, l'Objet, la Condition, la Définition, le Lieu, la Modalité, la Référence et le Temps. Ces concepts prennent les définitions suivantes : 
+* Action : le fait de faire quelque chose
+* Acteur : une entité qui a la capacité d'agir
+* Objet : élément physique fabriqué par l'homme et impliqué dans une action
+* Condition : une contrainte énonçant les propriétés qui doivent être respectées
+* Définition : disposition juridique définissant le sens des concepts
 * Lieu : endroit où une action est effectuée
 * Modalité : un verbe indiquant la modalité de l'action (par exemple : peut, doit, etc)
 * Référence : mention d'autres dispositions légales ou textes juridiques affectant la disposition actuelle
@@ -56,7 +63,7 @@ Le JSON sera de la forme suivante :
 "Référence": [],
 "Temps": []
 }
-Cette approche garantit une présentation claire et directe des résultats, en accord avec la préférence de l'utilisateur pour des informations concises. De plus, vous ne devez pas reformuler les éléments extraits.
+Vous ne donnerez que le JSON comme réponse, aucune justification ou explication n'est accepté. De plus, vous ne devez pas reformuler les éléments extraits.
 """
 
 
