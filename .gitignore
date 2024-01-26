@@ -162,3 +162,5 @@ cython_debug/
 temp
 models/Mixtral-8x7B-Instruct-v0.1/*
 !models/Mixtral-8x7B-Instruct-v0.1/.gitkeep
+models/Mistral-7B-Instruct-v0.2/*
+!models/Mistral-7B-Instruct-v0.2/.gitkeep

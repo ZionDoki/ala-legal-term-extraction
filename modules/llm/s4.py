@@ -1,11 +1,10 @@
 import json
-
 from alive_progress import alive_bar
-from torch import bfloat16
+import torch
 import transformers
 import bitsandbytes, flash_attn
 
-model_id = "./models/mixtral-8x7b"
+model_id = "../../models/Mixtral-8x7B-Instruct-v0.1"
 
 model = transformers.AutoModelForCausalLM.from_pretrained(
     model_id,
@@ -24,11 +23,12 @@ generate_text = transformers.pipeline(
     return_full_text=False,  # if using langchain set True
     task="text-generation",
     # we pass model parameters here too
-    temperature=1,  # 'randomness' of outputs, 0.0 is the min and 1.0 the max
+    do_sample=True,
+    temperature=0.5,  # 'randomness' of outputs, 0.0 is the min and 1.0 the max
     top_p=0.15,  # select from top tokens whose probability add up to 15%
     top_k=0,  # select from top 0 tokens (because zero, relies on top_p)
-    max_new_tokens=512,  # max number of tokens to generate in the output
-    repetition_penalty=1.1  # if output begins repeating increase
+    max_new_tokens=4096,  # max number of tokens to generate in the output
+    repetition_penalty=1.0  # if output begins repeating increase
 )
 
 inst = """
@@ -65,42 +65,25 @@ def instruction_format(sys_message: str, query: str):
     return f'<s> [INST] {sys_message} [/INST]\nUser: {query}\nAssistant: '
 
 
-with open('./data/dataQS.json', 'r', encoding='utf-8') as file:
+with open('../../data/evalQS.json', 'r', encoding='utf-8') as file:
     loaded = json.load(file)
 
+input = []
 output = {}
 
 with alive_bar(len(loaded)) as bar:
     for sentence in loaded:
-        try:
-            input_prompt = instruction_format(inst, sentence)
-            res = generate_text(input_prompt)
-
-            jsonOutput = res[0]["generated_text"]
-
-            if "Action" in jsonOutput:
-                jsonOutput["action"] = jsonOutput.pop("Action")
-            if "Acteur" in jsonOutput:
-                jsonOutput["actor"] = jsonOutput.pop("Acteur")
-            if "Objet" in jsonOutput:
-                jsonOutput["artifact"] = jsonOutput.pop("Objet")
-            if "Condition" in jsonOutput:
-                jsonOutput["condition"] = jsonOutput.pop("Condition")
-            if "Définition" in jsonOutput:
-                jsonOutput["definition"] = jsonOutput.pop("Définition")
-            if "Lieu" in jsonOutput:
-                jsonOutput["location"] = jsonOutput.pop("Lieu")
-            if "Modalité" in jsonOutput:
-                jsonOutput["modality"] = jsonOutput.pop("Modalité")
-            if "Référence" in jsonOutput:
-                jsonOutput["reference"] = jsonOutput.pop("Référence")
-            if "Temps" in jsonOutput:
-                jsonOutput["time"] = jsonOutput.pop("Temps")
-
-            output[sentence] = jsonOutput
-        except Exception as e:
-            print(f"Erreur avec la phrase : {sentence} | {e}")
+        input.append(instruction_format(inst, sentence))
         bar()
+print("Input creation finished")
 
-with open('./results/S4/MIXTRAL_answers.json', 'w', encoding='utf-8') as file:
+res = generate_text(input)
+
+i = 0
+for sentence in loaded:
+    output[sentence] = res[i][0]["generated_text"]
+    i += 1
+
+
+with open('../../results/S4/MIXTRAL_raw_answers.json', 'w', encoding='utf-8') as file:
     json.dump(output, file)  # in 44:36.6 (0.08/s)
