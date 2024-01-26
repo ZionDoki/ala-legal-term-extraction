@@ -4,6 +4,8 @@ import torch
 import transformers
 import bitsandbytes, flash_attn
 
+from modules.llm.utils import get_prompt
+
 model_id = "../../models/Mixtral-8x7B-Instruct-v0.1"
 
 model = transformers.AutoModelForCausalLM.from_pretrained(
@@ -31,35 +33,6 @@ generate_text = transformers.pipeline(
     repetition_penalty=1.0  # if output begins repeating increase
 )
 
-inst = """
-Tu es un expert en NLP spécialisé dans l'extraction de concepts dans des phrases. 
- Ces concepts comprennent l'Action, l'Acteur, l'Objet, la Condition, la Définition, le Lieu, la Modalité, la Référence et le Temps. Ces concepts prennent les définitions suivantes : 
-* Action : le fait de faire quelque chose
-* Acteur : une entité qui a la capacité d'agir
-* Objet : élément physique fabriqué par l'homme et impliqué dans une action
-* Condition : une contrainte énonçant les propriétés qui doivent être respectées
-* Définition : disposition juridique définissant le sens des concepts
-* Lieu : endroit où une action est effectuée
-* Modalité : un verbe indiquant la modalité de l'action (par exemple : peut, doit, etc)
-* Référence : mention d'autres dispositions légales ou textes juridiques affectant la disposition actuelle
-* Temps : le moment ou la durée associée à la réalisation d'une action
-Un élément de la phrase initiale peut posséder plusieurs classifications, tu dois toutes les données.
-Lors de l'analyse de textes, vos réponses doivent être formatées sous forme de JSON, listant les concepts identifiés sans élaboration ni justification.
-Le JSON sera de la forme suivante : 
-{
-"Action": [],
-"Acteur": [],
-"Condition": [],
-"Définition": [],
-"Lieu": [],
-"Modalité": [],
-"Référence": [],
-"Temps": []
-}
-Vous ne donnerez que le JSON comme réponse, aucune justification ou explication n'est accepté. De plus, vous ne devez pas reformuler les éléments extraits.
-"""
-
-
 def instruction_format(sys_message: str, query: str):
     # note, don't "</s>" to the end
     return f'<s> [INST] {sys_message} [/INST]\nUser: {query}\nAssistant: '
@@ -73,7 +46,7 @@ output = {}
 
 with alive_bar(len(loaded)) as bar:
     for sentence in loaded:
-        input.append(instruction_format(inst, sentence))
+        input.append(instruction_format(get_prompt(), sentence))
         bar()
 print("Input creation finished")
 
