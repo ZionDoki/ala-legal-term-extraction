@@ -8,10 +8,10 @@ model_id = "../../models/Mixtral-8x7B-Instruct-v0.1"
 
 model = transformers.AutoModelForCausalLM.from_pretrained(
     model_id,
-    torch_dtype=torch.float16,
+    #torch_dtype=torch.float16,
     device_map="auto",
-    load_in_8bit=False,
-    load_in_4bit=True,
+    load_in_8bit=True,
+    load_in_4bit=False,
     attn_implementation="flash_attention_2"
 )
 model.eval()
