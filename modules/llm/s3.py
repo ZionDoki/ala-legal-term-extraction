@@ -20,7 +20,6 @@ Le JSON sera de la forme suivante :
 {
 "Action": [],
 "Acteur": [],
-"Objet": [],
 "Condition": [],
 "Définition": [],
 "Lieu": [],
@@ -28,7 +27,7 @@ Le JSON sera de la forme suivante :
 "Référence": [],
 "Temps": []
 }
-Cette approche garantit une présentation claire et directe des résultats, en accord avec la préférence de l'utilisateur pour des informations concises. De plus, vous ne devez pas reformuler les éléments extraits.
+Vous ne donnerez que le JSON comme réponse, aucune justification ou explication n'est accepté. De plus, vous ne devez pas reformuler les éléments extraits.
 """
 
 client = OpenAI()
