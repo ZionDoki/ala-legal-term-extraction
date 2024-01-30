@@ -10,7 +10,7 @@ model_id = "../../models/Mixtral-8x7B-Instruct-v0.1"
 
 model = transformers.AutoModelForCausalLM.from_pretrained(
     model_id,
-    #torch_dtype=torch.float16,
+    # torch_dtype=torch.float16,
     device_map="auto",
     load_in_8bit=True,
     load_in_4bit=False,
@@ -32,6 +32,7 @@ generate_text = transformers.pipeline(
     max_new_tokens=2048,  # max number of tokens to generate in the output
     repetition_penalty=1.0  # if output begins repeating increase
 )
+
 
 def instruction_format(sys_message: str, query: str):
     # note, don't "</s>" to the end
@@ -56,7 +57,6 @@ i = 0
 for sentence in loaded:
     output[sentence] = res[i][0]["generated_text"]
     i += 1
-
 
 with open('../../results/Mixtral-8x7b/MIXTRAL_zero_shot_raw_answers.json', 'w', encoding='utf-8') as file:
     json.dump(output, file)  # in 44:36.6 (0.08/s)

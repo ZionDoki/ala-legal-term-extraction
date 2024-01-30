@@ -3,6 +3,13 @@ import json
 data_path = "../../results/GPT-4/GPT-4_zero_shot_answers.json"
 result_path="../../results/GPT-4/GPT-4_zero_shot_results.json"
 
+#data_path = "../../results/Mixtral-8x7b/MIXTRAL_zero_shot_cleaned.json"
+#result_path="../../results/Mixtral-8x7b/MIXTRAL_zero_shot_results.json"
+
+#data_path = "../../results/Mistral-7b/MISTRAL_zero_shot_cleaned.json"
+#result_path="../../results/Mistral-7b/MISTRAL_zero_shot_results.json"
+
+
 with open('../../data/evalQS.json', 'r') as fichier:
     eval_data = json.load(fichier)
 
@@ -21,7 +28,7 @@ for sentence, classes in llm_data.items():
 
 output = {element: {
     'perfect_equals': 0,
-    'sub_part': 0,
+    'subpart': 0,
     'miss_classification': 0,
     'hallucination': 0
 } for element in ['action', 'actor', 'artifact', 'condition', 'definition', 'location', 'modality', 'reference', 'time']}
@@ -41,7 +48,7 @@ for sentence, classes in llm_data.items():
             if tag in eval_data[sentence]:
                 for eval_sentence in eval_data[sentence][tag]:
                     if sentence in eval_sentence or eval_sentence in sentence:
-                        output[tag]['sub_part'] += 1
+                        output[tag]['subpart'] += 1
                         should_break = True
                         break
             if should_break:
