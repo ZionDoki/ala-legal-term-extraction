@@ -1,7 +1,7 @@
 import json, re
 
-input_path = "../../results/Mistral-7b/MISTRAL_zero_shot_raw_answers.json"
-output_path = "../../results/Mistral-7b/MISTRAL_zero_shot_cleaned.json"
+input_path = "../../results/LLM/Mistral-7b/MISTRAL_zero_shot_raw_answers.json"
+output_path = "../../results/LLM/Mistral-7b/MISTRAL_zero_shot_cleaned.json"
 
 #input_path = "../../results/Mixtral-8x7b/MIXTRAL_zero_shot_raw_answers.json"
 #output_path = "../../results/Mixtral-8x7b/MIXTRAL_zero_shot_cleaned.json"

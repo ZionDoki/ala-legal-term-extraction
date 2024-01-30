@@ -1,7 +1,7 @@
 import json
 
-data_path = "../../results/GPT-4/GPT-4_zero_shot_answers.json"
-result_path="../../results/GPT-4/GPT-4_zero_shot_results.json"
+data_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_answers.json"
+result_path= "../../results/LLM/GPT-4/GPT-4_zero_shot_results.json"
 
 #data_path = "../../results/Mixtral-8x7b/MIXTRAL_zero_shot_cleaned.json"
 #result_path="../../results/Mixtral-8x7b/MIXTRAL_zero_shot_results.json"

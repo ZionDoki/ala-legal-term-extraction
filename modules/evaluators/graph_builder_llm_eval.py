@@ -4,10 +4,10 @@ import json
 import numpy as np
 import matplotlib.pyplot as plt
 
-title = ""
-bars1_path = "../../results/GPT-4/GPT-4_zero_shot_results.json"
-bars2_path = "../../results/Mixtral-8x7b/MIXTRAL_zero_shot_results.json"
-bars3_path = "../../results/Mistral-7b/MISTRAL_zero_shot_results.json"
+title = "Zero-shot predicate extraction"
+bars1_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_results.json"
+bars2_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_results.json"
+bars3_path = "../../results/LLM/Mistral-7b/MISTRAL_zero_shot_results.json"
 
 paths = [bars1_path, bars2_path, bars3_path]
 bars = [[], [], []]
@@ -47,9 +47,9 @@ plt.bar(r3, bars[2], color='#5619d8', width=barWidth, edgecolor='white', label='
 
 # Add xticks on the middle of the group bars
 plt.ylabel('Number of predicate')
-plt.xlabel('Zero-shot predicate extraction', fontweight='bold')
+plt.xlabel(title, fontweight='bold')
 plt.xticks([r + barWidth for r in range(len(bars[0]))], ['Perfect equals', 'Subpart', 'Miss classification', 'Hallucination'])
 
 # Create legend & Show graphic
 plt.legend()
-plt.savefig("test.png")
+plt.savefig("../../results/LLM/breakdown_classification_figure.png")
