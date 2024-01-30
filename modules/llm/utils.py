@@ -1,4 +1,4 @@
-def get_prompt():
+def get_pre_prompt():
     return """
     Tu es un expert en NLP spécialisé dans l'extraction de concepts dans des phrases. 
      Ces concepts comprennent l'Action, l'Acteur, l'Objet, la Condition, la Définition, le Lieu, la Modalité, la Référence et le Temps. Ces concepts prennent les définitions suivantes : 
@@ -17,6 +17,7 @@ def get_prompt():
     {
     "Action": [],
     "Acteur": [],
+    "Objet": [],
     "Condition": [],
     "Définition": [],
     "Lieu": [],

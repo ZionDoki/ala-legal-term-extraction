@@ -28,7 +28,7 @@ input,output
      [/INST]
 User: Est puni des mêmes peines le fait de tolérer comme propriétaire ou détenteur la mise en circulation d ' un véhicule sur les voies publiques par une personne non titulaire d ' un permis de conduire valable .
 Assistant: ","{""action"": [""Est puni des mêmes peines""], ""actor"": [""une personne"", "" propriétaire ou détenteur""], ""condition"": [""non titulaire d ' un permis de conduire valable""], ""location"": [""sur les voies publiques""]} </s>"
-"<s> [INST] 
+"<s> [INST]
     Tu es un expert en NLP spécialisé dans l'extraction de concepts dans des phrases. 
      Ces concepts comprennent l'Action, l'Acteur, l'Objet, la Condition, la Définition, le Lieu, la Modalité, la Référence et le Temps. Ces concepts prennent les définitions suivantes : 
     * Action : le fait de faire quelque chose

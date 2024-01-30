@@ -4,7 +4,7 @@ import torch
 import transformers
 import bitsandbytes, flash_attn
 
-from modules.llm.utils import get_prompt
+from modules.llm.utils import get_pre_prompt
 
 model_id = "../../models/Mixtral-8x7B-Instruct-v0.1"
 
@@ -46,7 +46,7 @@ output = {}
 
 with alive_bar(len(loaded)) as bar:
     for sentence in loaded:
-        input.append(instruction_format(get_prompt(), sentence))
+        input.append(instruction_format(get_pre_prompt(), sentence))
         bar()
 print("Input creation finished")
 
