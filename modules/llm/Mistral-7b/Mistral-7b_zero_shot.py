@@ -1,10 +1,11 @@
 import json
+import sys
 from alive_progress import alive_bar
 import torch
 import transformers
 import bitsandbytes, flash_attn
-
-from modules.llm.utils import get_pre_prompt
+sys.path.append('../')
+from utils import get_pre_prompt
 
 model_id = "../../models/Mistral-7B-Instruct-v0.2"
 
