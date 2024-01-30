@@ -51,5 +51,5 @@ with alive_bar(len(loaded)) as bar:
             print(f"Erreur avec la phrase : {sentence} | {e}")
         bar()
 
-with open('../../../results/GPT-4/GPT-4_zero_shot_answers.json', 'w', encoding='utf-8') as file:
+with open('../../../results/LLM/GPT-4/GPT-4_zero_shot_answers.json', 'w', encoding='utf-8') as file:
     json.dump(output, file)  # in 44:36.6 (0.08/s)

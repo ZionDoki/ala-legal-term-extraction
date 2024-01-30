@@ -61,7 +61,7 @@ for sentence in loaded:
     output[sentence] = res[i][0]["generated_text"]
     i += 1
 
-with open('../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_raw_answers.json', 'w', encoding='utf-8') as file:
+with open('../../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_raw_answers.json', 'w', encoding='utf-8') as file:
     json.dump(output, file)  # in 44:36.6 (0.08/s)
 
 print("========== Program finished ==========")
