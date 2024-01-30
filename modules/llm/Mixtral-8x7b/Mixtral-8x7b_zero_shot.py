@@ -9,7 +9,7 @@ spec = importlib.util.spec_from_file_location("utils", "../utils.py")
 utils = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(utils)
 
-model_id = "../../models/Mixtral-8x7B-Instruct-v0.1"
+model_id = "../../../models/Mixtral-8x7B-Instruct-v0.1"
 
 model = transformers.AutoModelForCausalLM.from_pretrained(
     model_id,

@@ -5,11 +5,12 @@ from alive_progress import alive_bar
 import torch
 import transformers
 import bitsandbytes, flash_attn
+
 spec = importlib.util.spec_from_file_location("utils", "../utils.py")
 utils = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(utils)
 
-model_id = "../../models/Mistral-7B-Instruct-v0.2"
+model_id = "../../../models/Mistral-7B-Instruct-v0.2"
 
 model = transformers.AutoModelForCausalLM.from_pretrained(
     model_id,
