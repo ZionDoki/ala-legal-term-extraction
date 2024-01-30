@@ -1,10 +1,11 @@
 import json
 from alive_progress import alive_bar
 from openai import OpenAI
-import sys
-sys.path.append('../')
-from utils import get_pre_prompt
+import importlib.util
 
+spec = importlib.util.spec_from_file_location("utils", "../utils.py")
+utils = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(utils)
 
 client = OpenAI()
 
@@ -19,7 +20,7 @@ with alive_bar(len(loaded)) as bar:
             completion = client.chat.completions.create(
                 model="gpt-4",
                 messages=[
-                    {"role": "system", "content": get_pre_prompt()},
+                    {"role": "system", "content": utils.get_pre_prompt()},
                     {"role": "user", "content": sentence}
                 ]
             )
@@ -51,4 +52,4 @@ with alive_bar(len(loaded)) as bar:
         bar()
 
 with open('../../../results/GPT-4/GPT-4_zero_shot_answers.json', 'w', encoding='utf-8') as file:
-    json.dump(output, file) # in 44:36.6 (0.08/s)
+    json.dump(output, file)  # in 44:36.6 (0.08/s)

@@ -1,11 +1,13 @@
+import importlib
 import json
 import sys
 from alive_progress import alive_bar
 import torch
 import transformers
 import bitsandbytes, flash_attn
-sys.path.append('../')
-from utils import get_pre_prompt
+spec = importlib.util.spec_from_file_location("utils", "../utils.py")
+utils = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(utils)
 
 model_id = "../../models/Mistral-7B-Instruct-v0.2"
 
@@ -47,7 +49,7 @@ output = {}
 
 with alive_bar(len(loaded)) as bar:
     for sentence in loaded:
-        input.append(instruction_format(get_pre_prompt(), sentence))
+        input.append(instruction_format(utils.get_pre_prompt(), sentence))
         bar()
 print("Input creation finished")
 
