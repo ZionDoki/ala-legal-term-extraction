@@ -164,3 +164,7 @@ models/Mixtral-8x7B-Instruct-v0.1/*
 !models/Mixtral-8x7B-Instruct-v0.1/.gitkeep
 models/Mistral-7B-Instruct-v0.2/*
 !models/Mistral-7B-Instruct-v0.2/.gitkeep
+models/Fine-tuned_Mixtral-8x7b/*
+!models/Fine-tuned_Mixtral-8x7b/.gitkeep
+models/Fine-tuned_Mistral-7B/*
+!models/Fine-tuned_Mistral-7B/.gitkeep
