@@ -1,0 +1,14 @@
+def recall_precision_f1_f2(fn, tp , fp):
+
+    recall = tp / (fn + tp)
+
+    if tp + fp != 0:
+        precision = tp / (tp + fp)
+    else:
+        precision = 0
+
+    f1 = (2 * precision * recall) / (precision + recall)
+
+    f2 = (5 * precision * recall) / (4 * precision + recall)
+
+    return {'recall': recall, 'precision': precision, 'f1': f1, 'f2': f2}
