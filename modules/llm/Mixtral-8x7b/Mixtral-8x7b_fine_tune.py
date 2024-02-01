@@ -82,15 +82,16 @@ def fine_tuned(base_model, new_model):
 
 def generate(base_model, new_model):
 
-    model = transformers.AutoModelForCausalLM.from_pretrained(
-        new_model,
+    base_model_reload = transformers.AutoModelForCausalLM.from_pretrained(
+        base_model,
         #torch_dtype=torch.float16,
         device_map="auto",
         load_in_8bit=False,
         load_in_4bit=True,
         #attn_implementation="flash_attention_2"
     )
-    model.eval()
+    model = PeftModel.from_pretrained(base_model_reload, new_model)
+    model = model.merge_and_unload()
 
     tokenizer = transformers.AutoTokenizer.from_pretrained(new_model)
 
@@ -143,5 +144,5 @@ def generate(base_model, new_model):
 base_model = "../../../models/Mixtral-8x7B-Instruct-v0.1"
 new_model = "../../../models/Fine-tuned_Mixtral-8x7b"
 
-fine_tuned(base_model, new_model)
-#generate(base_model, new_model)
+#fine_tuned(base_model, new_model)
+generate(base_model, new_model)
