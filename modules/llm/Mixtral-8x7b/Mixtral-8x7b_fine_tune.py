@@ -3,7 +3,7 @@ import transformers
 from datasets import load_dataset
 from transformers import AutoTokenizer, AutoModelForCausalLM, Trainer, TrainingArguments
 from peft import prepare_model_for_kbit_training, LoraConfig, get_peft_model, PeftModel
-import transformers, json
+import transformers, json, importlib
 from alive_progress import alive_bar
 import bitsandbytes, flash_attn
 
