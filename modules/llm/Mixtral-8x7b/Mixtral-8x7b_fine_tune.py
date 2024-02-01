@@ -93,7 +93,7 @@ def generate(base_model, new_model):
     model = PeftModel.from_pretrained(base_model_reload, new_model)
     model = model.merge_and_unload()
 
-    tokenizer = transformers.AutoTokenizer.from_pretrained(new_model)
+    tokenizer = transformers.AutoTokenizer.from_pretrained(base_model)
 
     generate_text = transformers.pipeline(
         model=model, tokenizer=tokenizer,
