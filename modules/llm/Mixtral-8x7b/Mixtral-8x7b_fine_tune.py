@@ -31,7 +31,16 @@ def fine_tuned(base_model, new_model):
     config = LoraConfig(
         r=LORA_R,
         lora_alpha=LORA_ALPHA,
-        target_modules=[ "w1", "w2", "w3"],  #just targetting the MoE layers.
+        target_modules=[
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "w1",
+            "w2",
+            "w3",
+            "lm_head",
+        ],
         lora_dropout=LORA_DROPOUT,
         bias="none",
         task_type="CAUSAL_LM"
@@ -136,13 +145,13 @@ def generate(base_model, new_model):
     with open('../../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_raw_answers.json', 'w', encoding='utf-8') as file:
         json.dump(output, file)  # in 44:36.6 (0.08/s)
 
-    print("========== Program finished ==========")
-
 
 #######################################################################################################################
 
 base_model = "../../../models/Mixtral-8x7B-Instruct-v0.1"
 new_model = "../../../models/Fine-tuned_Mixtral-8x7b"
 
-#fine_tuned(base_model, new_model)
+fine_tuned(base_model, new_model)
 generate(base_model, new_model)
+
+print("========== Program finished ==========")

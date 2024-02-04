@@ -1,1 +1,64 @@
-{"global": {"recall": 0.16723259762308998, "precision": 0.16968130921619293, "f1": 0.16844805472424113, "f2": 0.1677166695045122}, "break_down": {"action": {"perfect_equals": 1, "subpart": 386, "miss_classification": 0, "hallucination": 11}, "actor": {"perfect_equals": 52, "subpart": 106, "miss_classification": 3, "hallucination": 40}, "artifact": {"perfect_equals": 43, "subpart": 228, "miss_classification": 3, "hallucination": 45}, "condition": {"perfect_equals": 26, "subpart": 120, "miss_classification": 2, "hallucination": 13}, "definition": {"perfect_equals": 0, "subpart": 0, "miss_classification": 6, "hallucination": 38}, "location": {"perfect_equals": 4, "subpart": 18, "miss_classification": 0, "hallucination": 14}, "modality": {"perfect_equals": 49, "subpart": 29, "miss_classification": 4, "hallucination": 41}, "reference": {"perfect_equals": 8, "subpart": 49, "miss_classification": 1, "hallucination": 8}, "time": {"perfect_equals": 14, "subpart": 30, "miss_classification": 0, "hallucination": 4}}}
+{
+  "global": {
+    "recall": 0.5612033195020747,
+    "precision": 0.4651762682717111,
+    "f1": 0.5086976962858486,
+    "f2": 0.5389519824666268
+  },
+  "break_down": {
+    "action": {
+      "perfect_equals": 1,
+      "subpart": 119,
+      "not_covered": 36,
+      "out_of_scope": 267
+    },
+    "actor": {
+      "perfect_equals": 41,
+      "subpart": 45,
+      "not_covered": 47,
+      "out_of_scope": 72
+    },
+    "artifact": {
+      "perfect_equals": 28,
+      "subpart": 95,
+      "not_covered": 118,
+      "out_of_scope": 148
+    },
+    "condition": {
+      "perfect_equals": 20,
+      "subpart": 40,
+      "not_covered": 119,
+      "out_of_scope": 86
+    },
+    "definition": {
+      "perfect_equals": 0,
+      "subpart": 0,
+      "not_covered": 0,
+      "out_of_scope": 0
+    },
+    "location": {
+      "perfect_equals": 4,
+      "subpart": 12,
+      "not_covered": 18,
+      "out_of_scope": 6
+    },
+    "modality": {
+      "perfect_equals": 46,
+      "subpart": 21,
+      "not_covered": 14,
+      "out_of_scope": 11
+    },
+    "reference": {
+      "perfect_equals": 8,
+      "subpart": 30,
+      "not_covered": 39,
+      "out_of_scope": 19
+    },
+    "time": {
+      "perfect_equals": 13,
+      "subpart": 18,
+      "not_covered": 32,
+      "out_of_scope": 13
+    }
+  }
+}

@@ -49,29 +49,21 @@ def fine_tune(base_model, new_model):
             lora_dropout=0.05,
             bias="none",
             task_type="CAUSAL_LM",
-            target_modules=["q_proj", "k_proj", "v_proj", "o_proj","gate_proj"]
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj","gate_proj", "up_proj", "down_proj"]
         )
     model = get_peft_model(model, peft_config)
 
     # Training Arguments
     # Hyperparameters should beadjusted based on the hardware you using
     training_arguments = TrainingArguments(
-        output_dir= "./results",
-        num_train_epochs= 6,
-        per_device_train_batch_size= 8,
-        gradient_accumulation_steps= 2,
-        optim = "paged_adamw_8bit",
-        save_steps= 5000,
-        logging_steps= 30,
-        learning_rate= 2e-4,
-        weight_decay= 0.001,
-        fp16= False,
-        bf16= False,
-        max_grad_norm= 0.3,
-        max_steps= -1,
-        warmup_ratio= 0.3,
-        group_by_length= True,
-        lr_scheduler_type= "constant",
+        per_device_train_batch_size=1,
+        gradient_accumulation_steps=4,
+        num_train_epochs=6,
+        learning_rate=1e-4,
+        logging_steps=2,
+        optim="adamw_torch",
+        save_strategy="epoch",
+        output_dir="./results"
     )
 
     # Setting sft parameters
@@ -149,8 +141,6 @@ def generate(base_model, new_model):
 
     with open('../../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_raw_answers.json', 'w', encoding='utf-8') as file:
         json.dump(output, file)
-
-    print("========== Program finished ==========")
     
 
 #######################################################################################################################
@@ -160,3 +150,5 @@ new_model = "../../../models/Fine-tuned_Mistral-7B"
 
 fine_tune(base_model, new_model)
 generate(base_model, new_model)
+
+print("========== Program finished ==========")

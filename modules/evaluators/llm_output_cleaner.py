@@ -12,8 +12,11 @@ import json, re
 #input_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_few_shot_raw_answers.json"
 #output_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_few_shot_cleaned.json"
 
-input_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_raw_answers.json"
-output_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_cleaned.json"
+#input_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_raw_answers.json"
+#output_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_cleaned.json"
+
+input_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_raw_answers.json"
+output_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
 
 with open(input_path) as file:
     data = json.load(file)

@@ -12,8 +12,8 @@ def build_grouped_barchart(config, title, output_path):
     for i in range(len(config)):
         sum_perfect_equals = 0
         sum_subpart = 0
-        sum_miss_classification = 0
-        sum_hallucination = 0
+        sum_not_covered = 0
+        sum_out_of_scope = 0
 
         with open(config[i]['ref']) as file:
             data = json.load(file)
@@ -21,13 +21,13 @@ def build_grouped_barchart(config, title, output_path):
             for tag, values in data.items():
                 sum_perfect_equals += values['perfect_equals']
                 sum_subpart += values['subpart']
-                sum_miss_classification += values['miss_classification']
-                sum_hallucination += values['hallucination']
+                sum_not_covered += values['not_covered']
+                sum_out_of_scope += values['out_of_scope']
 
         bars[i].append(sum_perfect_equals)
         bars[i].append(sum_subpart)
-        bars[i].append(sum_miss_classification)
-        bars[i].append(sum_hallucination)
+        bars[i].append(sum_not_covered)
+        bars[i].append(sum_out_of_scope)
 
     # set width of bars
     barWidth = 0.25
@@ -45,7 +45,7 @@ def build_grouped_barchart(config, title, output_path):
     plt.ylabel('Number of predicate')
     plt.xlabel(title, fontweight='bold')
     plt.xticks([r + barWidth for r in range(len(bars[0]))],
-               ['Perfect equals', 'Subpart', 'Miss classification', 'Others'])
+               ['Perfect equals', 'Subpart', 'Not covered', 'Out of scope'])
 
     # Create legend & Show graphic
     plt.legend()
@@ -59,18 +59,18 @@ config = [
         'color': '#436850'
     },
     {
-        'ref': '../../results/LLM/Mistral-7b/MISTRAL_zero_shot_results.json',
-        'title': 'Mistral-7b zero shot',
+        'ref': '../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_results.json',
+        'title': 'Mixtral-8x7b zero shot',
         'color': '#5619d8'
     },
     {
-        'ref': '../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_results.json',
-        'title': 'Mistral-7b fine tuned',
+        'ref': '../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_results.json',
+        'title': 'Mixtral-8x7b fine tuned',
         'color': '#6895D2'
     }
 ]
 
-title = "Evolution from Zero-shot to Fine-tuning predicate extraction with Mistral"
-output_path = "../../results/LLM/GPT-zs_MIS-zs_MIS-ft.png"
+title = "Evolution from Zero-shot to Fine-tuning predicate extraction with Mixtral"
+output_path = "../../results/LLM/GPT-zs_MIX-zs_MIX-ft.png"
 
 build_grouped_barchart(config, title, output_path)
