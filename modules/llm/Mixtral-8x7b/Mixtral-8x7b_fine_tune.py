@@ -71,7 +71,8 @@ def fine_tuned(base_model, new_model):
         train_dataset=train_data,
         args=TrainingArguments(
             per_device_train_batch_size=2,
-            gradient_accumulation_steps=1,
+            gradient_accumulation_steps=2,
+            num_train_epochs=6,
             learning_rate=1e-4,
             logging_steps=2,
             optim="adamw_torch",
