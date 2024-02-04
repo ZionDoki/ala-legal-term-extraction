@@ -56,13 +56,13 @@ def fine_tune(base_model, new_model):
     # Training Arguments
     # Hyperparameters should beadjusted based on the hardware you using
     training_arguments = TrainingArguments(
-        per_device_train_batch_size=1,
-        gradient_accumulation_steps=4,
-        num_train_epochs=6,
+        per_device_train_batch_size=2,
+        gradient_accumulation_steps=1,
+        num_train_epochs=2,
         learning_rate=1e-4,
         logging_steps=2,
         optim="adamw_torch",
-        save_strategy="epoch",
+        save_strategy="steps",
         output_dir="./results"
     )
 

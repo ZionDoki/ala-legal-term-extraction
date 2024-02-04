@@ -70,13 +70,13 @@ def fine_tuned(base_model, new_model):
         model=model,
         train_dataset=train_data,
         args=TrainingArguments(
-            per_device_train_batch_size=1,
-            gradient_accumulation_steps=4,
-            num_train_epochs=6,
+            per_device_train_batch_size=2,
+            gradient_accumulation_steps=1,
+            num_train_epochs=2,
             learning_rate=1e-4,
             logging_steps=2,
             optim="adamw_torch",
-            save_strategy="epoch",
+            save_strategy="steps",
             output_dir="./results"
         ),
         data_collator=transformers.DataCollatorForLanguageModeling(tokenizer, mlm=False)
