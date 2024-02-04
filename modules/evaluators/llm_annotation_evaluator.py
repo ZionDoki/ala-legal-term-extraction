@@ -7,8 +7,8 @@ recall_precision_f1_f2 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(recall_precision_f1_f2)
 
 
-data_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_answers.json"
-result_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_results.json"
+#data_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_answers.json"
+#result_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_results.json"
 
 #data_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_cleaned.json"
 #result_path="../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_results.json"
@@ -28,8 +28,8 @@ result_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_results.json"
 #data_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_cleaned.json"
 #result_path="../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_results.json"
 
-#data_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
-#result_path="../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_results.json"
+data_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
+result_path="../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_results.json"
 
 
 with open('../../data/evalQS.json', 'r') as fichier:
@@ -74,6 +74,9 @@ for sentence, classes in eval_data.items():
         actual_subpart = 0
 
         if tag not in output['break_down']:
+            continue
+
+        if sentence not in llm_data:
             continue
 
         if tag in llm_data[sentence]:
