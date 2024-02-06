@@ -170,6 +170,8 @@ models/Fine-tuned_Mistral-7B/*
 !models/Fine-tuned_Mistral-7B/.gitkeep
 models/Miqu-1-70b/*
 !models/Miqu-1-70b/.gitkeep
+models/Fine-tuned_Miqu-1-70b/*
+!models/Fine-tuned_Miqu-1-70b/.gitkeep
 
 modules/llm/Mixtral-8x7b/results/*
 modules/llm/Mixtral-8x7b/.lock_preprocessing
