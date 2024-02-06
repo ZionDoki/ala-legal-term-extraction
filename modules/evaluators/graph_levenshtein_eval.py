@@ -13,7 +13,8 @@ def build_levenshtein_boxplot(config, title, output_path):
     for sentence, classes in eval_data.items():
         for tag, values in classes.items():
             for value in values:
-                value = value.replace(" ", "")
+                eval_data[sentence][tag].remove(value)
+                eval_data[sentence][tag].append(value.replace(" ", ""))
 
     for i in range(len(config)):
 
@@ -31,7 +32,8 @@ def build_levenshtein_boxplot(config, title, output_path):
                     should_break = False
                     if tag in eval_data[sentence]:
                         for eval_sentence in eval_data[sentence][tag]:
-                            if sentence in eval_sentence or eval_sentence in sentence:
+                            if value in eval_sentence or eval_sentence in value:
+                                print(value, eval_sentence)
                                 current_bar.append(Levenshtein.distance(eval_sentence, sentence)/max(len(eval_sentence), len(sentence)))
                                 should_break = True
                                 break
