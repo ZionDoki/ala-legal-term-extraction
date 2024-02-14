@@ -7,8 +7,11 @@ recall_precision_f1_f2 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(recall_precision_f1_f2)
 
 
-#data_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_answers.json"
+#data_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_cleaned.json"
 #result_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_results.json"
+
+data_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_v2_cleaned.json"
+result_path = "../../results/LLM/GPT-4/GPT-4_zero_shot_v2_results.json"
 
 #data_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_cleaned.json"
 #result_path="../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_results.json"
@@ -31,8 +34,8 @@ spec.loader.exec_module(recall_precision_f1_f2)
 #data_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
 #result_path="../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_results.json"
 
-data_path = "../../results/LLM/Miqu-1-70b/MIQU_zero_shot_cleaned.json"
-result_path="../../results/LLM/Miqu-1-70b/MIQU_zero_shot_results.json"
+#data_path = "../../results/LLM/Miqu-1-70b/MIQU_zero_shot_cleaned.json"
+#result_path="../../results/LLM/Miqu-1-70b/MIQU_zero_shot_results.json"
 
 
 with open('../../data/evalQS.json', 'r') as fichier:

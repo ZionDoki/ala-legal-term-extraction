@@ -1,0 +1,58 @@
+{
+  "global": {
+    "recall": 0.5118191161356629,
+    "precision": 0.48209099709583736,
+    "f1": 0.4965104685942173,
+    "f2": 0.5055837563451776
+  },
+  "break_down": {
+    "action": {
+      "perfect_equals": 2,
+      "subpart": 67,
+      "not_covered": 88,
+      "out_of_scope": 208
+    },
+    "actor": {
+      "perfect_equals": 55,
+      "subpart": 26,
+      "not_covered": 57,
+      "out_of_scope": 43
+    },
+    "artifact": {
+      "perfect_equals": 47,
+      "subpart": 57,
+      "not_covered": 148,
+      "out_of_scope": 151
+    },
+    "condition": {
+      "perfect_equals": 25,
+      "subpart": 47,
+      "not_covered": 100,
+      "out_of_scope": 77
+    },
+    "location": {
+      "perfect_equals": 4,
+      "subpart": 13,
+      "not_covered": 18,
+      "out_of_scope": 4
+    },
+    "modality": {
+      "perfect_equals": 49,
+      "subpart": 24,
+      "not_covered": 7,
+      "out_of_scope": 18
+    },
+    "reference": {
+      "perfect_equals": 15,
+      "subpart": 26,
+      "not_covered": 31,
+      "out_of_scope": 16
+    },
+    "time": {
+      "perfect_equals": 19,
+      "subpart": 22,
+      "not_covered": 26,
+      "out_of_scope": 18
+    }
+  }
+}

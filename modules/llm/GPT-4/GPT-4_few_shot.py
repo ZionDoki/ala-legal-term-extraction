@@ -24,7 +24,7 @@ with alive_bar(len(loaded)) as bar:
             completion = client.chat.completions.create(
                 model="gpt-4",
                 messages=[
-                    {"role": "system", "content": utils.get_pre_prompt_few_shot()},
+                    {"role": "system", "content": utils.get_pre_prompt_one_shot()},
                     {"role": "user", "content": sentence}
                 ]
             )

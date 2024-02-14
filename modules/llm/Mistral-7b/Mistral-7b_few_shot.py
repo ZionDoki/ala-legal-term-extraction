@@ -54,7 +54,7 @@ output = {}
 
 with alive_bar(len(loaded)) as bar:
     for sentence in loaded:
-        input.append(instruction_format(utils.get_pre_prompt_few_shot(), sentence))
+        input.append(instruction_format(utils.get_pre_prompt_one_shot(), sentence))
         bar()
 print("Input creation finished")
 

@@ -53,7 +53,7 @@ with alive_bar(len(loaded)) as bar:
             print(f"Erreur avec la phrase : {sentence} | {e}")
         bar()
 
-with open('../../../results/LLM/GPT-4/GPT-4_zero_shot_answers.json', 'w', encoding='utf-8') as file:
+with open('../../../results/LLM/GPT-4/GPT-4_zero_shot_cleaned.json', 'w', encoding='utf-8') as file:
     json.dump(output, file)
 
 print("========== Program finished ==========")
@@ -70,3 +70,5 @@ seconds = execution_time % 60
 
 # Print the execution time in hours, minutes, and seconds
 print(f"The program ran for {int(hours)} hours, {int(minutes)} minutes, and {seconds:.2f} seconds.")
+
+## The program ran for 0 hours, 15 minutes, and 11.12 seconds.

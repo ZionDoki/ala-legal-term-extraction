@@ -1,8 +1,12 @@
 import json
 import pandas as pd
-from modules.llm.utils import get_pre_prompt_zero_shot
+import importlib
 
-data = pd.read_csv('./data/dataQS.csv', delimiter=',', low_memory=False, encoding='utf-8')
+spec = importlib.util.spec_from_file_location("utils", "../llm/utils.py")
+utils = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(utils)
+
+data = pd.read_csv('../../data/dataQS.csv', delimiter=',', low_memory=False, encoding='utf-8')
 
 output = {}
 
@@ -38,9 +42,9 @@ for sentence in output:
         if concept in filter:
             temp_output[concept] = output[sentence][concept]
 
-    input_for_finetuned.append(f'<s> [INST] {get_pre_prompt_zero_shot()} [/INST]\nUser: {sentence}\nAssistant: ')
+    input_for_finetuned.append(f'<s> [INST] {utils.get_pre_prompt_zero_shot()} [/INST]\nUser: {sentence}\nAssistant: ')
     output_for_finetuned.append(f'{json.dumps(temp_output, ensure_ascii=False)} </s>')
 
 finetuned_dataset = {'input': input_for_finetuned, 'output': output_for_finetuned}
 df = pd.DataFrame(finetuned_dataset)
-df.to_csv('./data/finetuned_dataset.csv', index=False)
+df.to_csv('../../data/finetuned_dataset.csv', index=False)
