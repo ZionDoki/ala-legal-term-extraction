@@ -15,8 +15,11 @@ import json, re
 #input_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_raw_answers.json"
 #output_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_cleaned.json"
 
-input_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_raw_answers.json"
-output_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
+#input_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_raw_answers.json"
+#output_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
+
+input_path = "../../results/LLM/Miqu-1-70b/MIQU_zero_shot_raw_answers.json"
+output_path = "../../results/LLM/Miqu-1-70b/MIQU_zero_shot_cleaned.json"
 
 with open(input_path) as file:
     data = json.load(file)
@@ -39,8 +42,6 @@ for sentence, llm_output in data.items():
                 json_output["artifact"] = json_loaded.pop("Objet")
             if "Condition" in json_loaded:
                 json_output["condition"] = json_loaded.pop("Condition")
-            if "Définition" in json_loaded:
-                json_output["definition"] = json_loaded.pop("Définition")
             if "Lieu" in json_loaded:
                 json_output["location"] = json_loaded.pop("Lieu")
             if "Modalité" in json_loaded:

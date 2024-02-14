@@ -25,7 +25,7 @@ for index, row in data.iterrows():
         print(f"The row {index + 2} is not a part of the sentence : {row['content']}")
 
 # Create the fine-tuned dataset
-filter = ["action", "actor", "artifact", "condition", "definition", "location", "modality", "reference", "time"]
+filter = ["action", "actor", "artifact", "condition", "location", "modality", "reference", "time"]
 
 input_for_finetuned = []
 output_for_finetuned = []

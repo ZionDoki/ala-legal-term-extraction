@@ -2,7 +2,7 @@ import json
 import pandas as pd
 
 
-data = pd.read_csv('./data/evalQS.csv', delimiter=',' , low_memory=False, encoding='utf-8')
+data = pd.read_csv('../../data/evalQS.csv', delimiter=',' , low_memory=False, encoding='utf-8')
 
 output = {}
 
@@ -23,5 +23,5 @@ for index, row in data.iterrows():
     if row['content'] not in row['sentence']:
         print(f"The row {index+2} is not a part of the sentence : {row['content']}")
 
-with open('./data/evalQS.json', 'w', encoding='utf-8') as file:
+with open('../../data/evalQS.json', 'w', encoding='utf-8') as file:
     json.dump(output, file)

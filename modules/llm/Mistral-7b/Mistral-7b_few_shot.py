@@ -5,6 +5,10 @@ from alive_progress import alive_bar
 import torch
 import transformers
 import bitsandbytes, flash_attn
+import time
+
+# Record the start time
+start_time = time.time()
 
 spec = importlib.util.spec_from_file_location("utils", "../utils.py")
 utils = importlib.util.module_from_spec(spec)
@@ -66,3 +70,16 @@ with open('../../../results/LLM/Mistral-7b/MISTRAL_few_shot_raw_answers.json', '
     json.dump(output, file)  # in 44:36.6 (0.08/s)
 
 print("========== Program finished ==========")
+
+# Record the end time
+end_time = time.time()
+# Calculate the execution time
+execution_time = end_time - start_time
+
+# Calculate hours, minutes, and seconds
+hours = execution_time // 3600
+minutes = (execution_time % 3600) // 60
+seconds = execution_time % 60
+
+# Print the execution time in hours, minutes, and seconds
+print(f"The program ran for {int(hours)} hours, {int(minutes)} minutes, and {seconds:.2f} seconds.")

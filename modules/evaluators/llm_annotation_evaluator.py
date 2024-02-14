@@ -28,8 +28,11 @@ spec.loader.exec_module(recall_precision_f1_f2)
 #data_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_cleaned.json"
 #result_path="../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_results.json"
 
-data_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
-result_path="../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_results.json"
+#data_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
+#result_path="../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_results.json"
+
+data_path = "../../results/LLM/Miqu-1-70b/MIQU_zero_shot_cleaned.json"
+result_path="../../results/LLM/Miqu-1-70b/MIQU_zero_shot_results.json"
 
 
 with open('../../data/evalQS.json', 'r') as fichier:
@@ -64,7 +67,7 @@ output['break_down'] = {element: {
     'not_covered': 0,
     'out_of_scope': 0
 } for element in
-    ['action', 'actor', 'artifact', 'condition', 'definition', 'location', 'modality', 'reference', 'time']}
+    ['action', 'actor', 'artifact', 'condition', 'location', 'modality', 'reference', 'time']}
 
 total = 0
 for sentence, classes in eval_data.items():

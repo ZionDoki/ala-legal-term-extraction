@@ -6,6 +6,10 @@ from peft import prepare_model_for_kbit_training, LoraConfig, get_peft_model, Pe
 import transformers, json, importlib
 from alive_progress import alive_bar
 import bitsandbytes, flash_attn
+import time
+
+# Record the start time
+start_time = time.time()
 
 spec = importlib.util.spec_from_file_location("utils", "../utils.py")
 utils = importlib.util.module_from_spec(spec)
@@ -22,7 +26,7 @@ def fine_tuned(base_model, new_model):
     # Prepare model for k-bit training
     model = prepare_model_for_kbit_training(model)
 
-    tokenizer.pad_token = "!" #Not EOS, will explain another time.\
+    tokenizer.pad_token = "!"
 
     LORA_R = 8
     LORA_ALPHA = 2 * LORA_R
@@ -155,3 +159,16 @@ fine_tuned(base_model, new_model)
 generate(base_model, new_model)
 
 print("========== Program finished ==========")
+
+# Record the end time
+end_time = time.time()
+# Calculate the execution time
+execution_time = end_time - start_time
+
+# Calculate hours, minutes, and seconds
+hours = execution_time // 3600
+minutes = (execution_time % 3600) // 60
+seconds = execution_time % 60
+
+# Print the execution time in hours, minutes, and seconds
+print(f"The program ran for {int(hours)} hours, {int(minutes)} minutes, and {seconds:.2f} seconds.")

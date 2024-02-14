@@ -7,6 +7,10 @@ import pandas as pd
 import importlib
 import transformers
 from alive_progress import alive_bar
+import time
+
+# Record the start time
+start_time = time.time()
 
 spec = importlib.util.spec_from_file_location("utils", "../utils.py")
 utils = importlib.util.module_from_spec(spec)
@@ -90,7 +94,6 @@ def generate(base_model, new_model):
 
     base_model_reload = transformers.AutoModelForCausalLM.from_pretrained(
         base_model,
-        #torch_dtype=torch.float16,
         device_map="auto",
         load_in_8bit=False,
         load_in_4bit=True,
@@ -152,3 +155,16 @@ fine_tune(base_model, new_model)
 generate(base_model, new_model)
 
 print("========== Program finished ==========")
+
+# Record the end time
+end_time = time.time()
+# Calculate the execution time
+execution_time = end_time - start_time
+
+# Calculate hours, minutes, and seconds
+hours = execution_time // 3600
+minutes = (execution_time % 3600) // 60
+seconds = execution_time % 60
+
+# Print the execution time in hours, minutes, and seconds
+print(f"The program ran for {int(hours)} hours, {int(minutes)} minutes, and {seconds:.2f} seconds.")
