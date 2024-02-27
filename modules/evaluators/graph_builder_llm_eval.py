@@ -1,6 +1,6 @@
 import json
 import numpy as np
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 
 
 def build_grouped_barchart(config, title, output_path):
@@ -29,48 +29,33 @@ def build_grouped_barchart(config, title, output_path):
         bars[i].append(sum_not_covered)
         bars[i].append(sum_out_of_scope)
 
-    # set width of bars
-    barWidth = 0.25
-
-    r_list = [np.arange(len(bars[0]))]
-    # Set position of bar on X axis
-    for i in range(1, len(config)):
-        r_list.append([x + barWidth for x in r_list[i-1]])
-
-    # Make the plot
-    for i in range(len(config)):
-        plt.bar(r_list[i], bars[i], color=config[i]['color'], width=barWidth, edgecolor='white', label=config[i]['title'])
-
-    # Add xticks on the middle of the group bars
-    plt.ylabel('Number of predicate')
-    plt.xlabel(title, fontweight='bold')
-    plt.xticks([r + barWidth for r in range(len(bars[0]))],
-               ['Perfect equals', 'Subpart', 'Not covered', 'Out of scope'])
-
-    # Create legend & Show graphic
-    plt.legend()
-    plt.savefig(output_path)
+    print(bars)
 
 
 config = [
     {
-        'ref': '../../results/LLM/GPT-4/GPT-4_zero_shot_results.json',
-        'title': 'GPT-4 zero shot',
+        'ref': '../../results/LLM/GPT-4/GPT-4_few_shot_results.json',
+        'title': 'GPT-4 (one-shot)',
         'color': '#436850'
     },
     {
-        'ref': '../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_results.json',
-        'title': 'Mixtral-8x7b zero shot',
-        'color': '#5619d8'
+        'ref': '../../results/LLM/Miqu-1-70b/MIQU_zero_shot_results.json',
+        'title': 'Miqu-1-70b (zero-shot)',
+        'color': '#B784B7'
     },
     {
-        'ref': '../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_results.json',
-        'title': 'Mixtral-8x7b fine tuned',
-        'color': '#6895D2'
+        'ref': '../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_results.json',
+        'title': 'Mixtral-8x7b (zero-shot)',
+        'color': '#e46400'
+    },
+    {
+        'ref': '../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_results.json',
+        'title': 'Mistral-7b (fine-tuned)',
+        'color': '#3ba8ca'
     }
 ]
 
 title = "Evolution from Zero-shot to Fine-tuning predicate extraction with Mixtral"
-output_path = "../../results/LLM/GPT-zs_MIX-zs_MIX-ft.png"
+output_path = "../../results/LLM/fig_breakdown_best_models.png"
 
 build_grouped_barchart(config, title, output_path)

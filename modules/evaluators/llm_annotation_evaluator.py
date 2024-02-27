@@ -7,13 +7,15 @@ recall_precision_f1_f2 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(recall_precision_f1_f2)
 
 
-path = "../../results/LLM/GPT-4/GPT-4_zero_shot_"
+#path = "../../results/LLM/GPT-4/GPT-4_zero_shot_"
 
-#path = "../../results/LLM/GPT-4/GPT-4_zero_shot_v2_"
+path = "../../results/LLM/GPT-4/GPT-4_zero_shot_v2_"
 
 #path="../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_"
 
 #path="../../results/LLM/Mistral-7b/MISTRAL_zero_shot_"
+
+#path="../../results/LLM/Miqu-1-70b/MIQU_zero_shot_"
 
 #path = "../../results/LLM/GPT-4/GPT-4_few_shot_"
 
@@ -21,11 +23,13 @@ path = "../../results/LLM/GPT-4/GPT-4_zero_shot_"
 
 #path="../../results/LLM/Mistral-7b/MISTRAL_few_shot_"
 
+#path="../../results/LLM/Miqu-1-70b/MIQU_few_shot_"
+
 #path="../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_"
 
 #path="../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_"
 
-#path="../../results/LLM/Miqu-1-70b/MIQU_zero_shot_"
+#path="../../results/LLM/Miqu-1-70b/MIQU_fine_tuned_"
 
 
 with open('../../data/evalQS.json', 'r') as fichier:

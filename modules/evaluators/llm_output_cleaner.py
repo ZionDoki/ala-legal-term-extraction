@@ -1,27 +1,24 @@
 import json, re
 
-#input_path = "../../results/LLM/Mistral-7b/MISTRAL_zero_shot_raw_answers.json"
-#output_path = "../../results/LLM/Mistral-7b/MISTRAL_zero_shot_cleaned.json"
+#path = "../../results/LLM/Mistral-7b/MISTRAL_zero_shot_"
 
-#input_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_raw_answers.json"
-#output_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_cleaned.json"
+#path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_"
 
-#input_path = "../../results/LLM/Mistral-7b/MISTRAL_few_shot_raw_answers.json"
-#output_path = "../../results/LLM/Mistral-7b/MISTRAL_few_shot_cleaned.json"
+#path = "../../results/LLM/Mistral-7b/MISTRAL_few_shot_"
 
-#input_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_few_shot_raw_answers.json"
-#output_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_few_shot_cleaned.json"
+#path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_few_shot_"
 
-#input_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_raw_answers.json"
-#output_path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_cleaned.json"
+#path = "../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_"
 
-#input_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_raw_answers.json"
-#output_path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json"
+#path = "../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_"
 
-input_path = "../../results/LLM/Miqu-1-70b/MIQU_zero_shot_raw_answers.json"
-output_path = "../../results/LLM/Miqu-1-70b/MIQU_zero_shot_cleaned.json"
+#path = "../../results/LLM/Miqu-1-70b/MIQU_zero_shot_"
 
-with open(input_path) as file:
+#path = "../../results/LLM/Miqu-1-70b/MIQU_few_shot_"
+
+path = "../../results/LLM/Miqu-1-70b/MIQU_fine_tuned_"
+
+with open(path+"raw_answers.json") as file:
     data = json.load(file)
 
 output = {}
@@ -56,5 +53,5 @@ for sentence, llm_output in data.items():
             print(f"can't transform string to json for sentence : {sentence}")
             continue
 
-with open(output_path, 'w', encoding='utf-8') as file:
+with open(path+"cleaned.json", 'w', encoding='utf-8') as file:
     json.dump(output, file)

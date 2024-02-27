@@ -1,84 +1,99 @@
+import importlib
 import json, Levenshtein
 import numpy as np
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
+import pandas as pd
+
+spec = importlib.util.spec_from_file_location("recall_precision_f1_f2", "./recall_precision_f1_f2.py")
+recall_precision_f1_f2 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(recall_precision_f1_f2)
 
 
 def build_levenshtein_boxplot(config, title, output_path):
-    bars = []
-
-    with open('../../data/evalQS.json', 'r') as fichier:
-        eval_data = json.load(fichier)
-
-    for sentence, classes in eval_data.items():
-        for tag, values in classes.items():
-            for value in values:
-                eval_data[sentence][tag].remove(value)
-                eval_data[sentence][tag].append(value.replace(" ", ""))
+    x_axe = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+    lines = []
 
     for i in range(len(config)):
 
-        current_bar = []
+        current_line = {element: 0 for element in x_axe}
+        df = pd.read_csv(config[i]['data_path'])
 
-        with open(config[i]['data_path'], 'r') as fichier:
-            llm_data = json.load(fichier)
+        perfect_match = 0
 
-        for sentence, classes in llm_data.items():
-            for tag, values in classes.items():
-                for value in values:
-                    value = value.replace(" ", "")
 
-                    # sub-part in same class
-                    should_break = False
-                    if tag in eval_data[sentence]:
-                        for eval_sentence in eval_data[sentence][tag]:
-                            if value in eval_sentence or eval_sentence in value:
-                                print(value, eval_sentence)
-                                current_bar.append(Levenshtein.distance(eval_sentence, sentence)/max(len(eval_sentence), len(sentence)))
-                                should_break = True
-                                break
-                    if should_break:
-                        continue
+        for index, row in df.iterrows():
+            if row['status'] == 'perfect_equals':
+                perfect_match += 1
+                continue
 
-        bars.append(go.Box(
-            y=current_bar,
-            marker_color='#2B3499',
-            text=["test"],
-            name=config[i]['title']
-        ))
+            if row['status'] == 'subpart':
+                try:
+                    score = Levenshtein.distance(row['eval_annot'], row['llm_annot'])/max(len(row['eval_annot']), len(row['llm_annot']))
+                except:
+                    None
 
-    fig = go.Figure(bars)
+                for key, value in current_line.items():
+                    if key - 0.1 < score < key:
+                        current_line[key] += 1
+                        break
+
+        #print(perfect_match, current_line)
+
+        result = []
+        sum = 0
+        for key, value in current_line.items():
+            sum += value
+            result.append(recall_precision_f1_f2.recall_precision_f1_f2(config[i]['false_negative'], perfect_match + sum , config[i]['false_positive'])['f1'])
+
+        lines.append(result)
+
+    #print(lines)
+    fig = go.Figure()
+    for i in range(len(config)):
+        fig.add_trace(go.Scatter(x=x_axe, y=lines[i], mode='lines+markers', name=config[i]['title']))
+
     fig.update_layout(
-        xaxis=dict(showgrid=False, zeroline=False, showticklabels=True),
-        yaxis=dict(zeroline=False, gridcolor='white'),
-        paper_bgcolor='rgb(233,233,233)',
-        plot_bgcolor='rgb(233,233,233)',
-        showlegend=False
-    )
+                      xaxis_title='Normalized Levenshtein Distance Threshold',
+                      yaxis_title='F1 Score')
 
-    fig.write_image(output_path, format='png', engine='kaleido')
+    fig.write_image(output_path, format='png', engine='kaleido', scale=4)
 
 
 
 config = [
     {
-        'data_path': '../../results/LLM/GPT-4/GPT-4_zero_shot_answers.json',
-        'title': 'GPT-4 zero shot',
-        'color': '#436850'
+        'data_path': '../../results/LLM/GPT-4/GPT-4_few_shot_full_results.csv',
+        'title': 'GPT-4 (one-shot)',
+        'color': '#436850',
+        'false_negative': 327,
+        'false_positive': 288
     },
     {
-        'data_path': '../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_cleaned.json',
-        'title': 'Mixtral-8x7b zero shot',
-        'color': '#5619d8'
+        'data_path': '../../results/LLM/Miqu-1-70b/MIQU_zero_shot_full_results.csv',
+        'title': 'Miqu-1-70b (zero-shot)',
+        'color': '#6867D2',
+        'false_negative': 473,
+        'false_positive': 353
     },
     {
-        'data_path': '../../results/LLM/Mixtral-8x7b/MIXTRAL_fine_tuned_cleaned.json',
-        'title': 'Mixtral-8x7b fine tuned',
-        'color': '#6895D2'
+        'data_path': '../../results/LLM/Mixtral-8x7b/MIXTRAL_zero_shot_full_results.csv',
+        'title': 'Mixtral-8x7b (zero-shot)',
+        'color': '#5619d8',
+        'false_negative': 461,
+        'false_positive': 461
+    },
+    {
+        'data_path': '../../results/LLM/Mistral-7b/MISTRAL_fine_tuned_full_results.csv',
+        'title': 'Mistral-7b (fine-tuned)',
+        'color': '#6895D2',
+        'false_negative': 459,
+        'false_positive': 560
     }
+
 ]
 
 title = "Levenshtein Distance of GPT-4_ZS, Mixtral_ZS & Mixtral_FT"
-output_path = "../../results/LLM/levenshtein_distance_GPT-zs_MIX-zs_MIX-ft.png"
+output_path = "../../results/LLM/fig_levenshtein_distance.png"
 
 build_levenshtein_boxplot(config, title, output_path)

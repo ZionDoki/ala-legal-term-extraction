@@ -53,7 +53,7 @@ with alive_bar(len(loaded)) as bar:
             print(f"Erreur avec la phrase : {sentence} | {e}")
         bar()
 
-with open('../../../results/LLM/GPT-4/GPT-4_few_shot_answers.json', 'w', encoding='utf-8') as file:
+with open('../../../results/LLM/GPT-4/GPT-4_few_shot_cleaned.json', 'w', encoding='utf-8') as file:
     json.dump(output, file)
 
 print("========== Program finished ==========")
