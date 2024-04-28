@@ -1,6 +1,6 @@
 class MarkersList:
     def getLocationMarkers(self):
-        return ["voirie", "voie", "territoire", "atelier", "Luxembourg", "fourrière", "centre", "emplacement", "route",
+        return ["voirie", "voie", "territoire", "atelier", "luxembourg", "fourrière", "centre", "emplacement", "route",
                 "itinéraire", "voies", "emplacements", "itinéraires", "chemins", "centres", "agglomérations",
                 "endroits",
                 "tronçons", "places"]

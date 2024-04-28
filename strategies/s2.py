@@ -1,16 +1,18 @@
 from data.MarkersList import MarkersList
-from modules.evaluators.MarkerEvaluator import MarkerEvaluator
+from modules.evaluators.marker_evaluator import MarkerEvaluator
+from modules.evaluators.rule_based_extraction_evaluator import RuleBasedExtractionEvaluator
 from modules.marker_enhancer.s2 import MarkerEnhancerLegalRoberta
 from modules.marker_enhancer.s1 import MarkerEnhancerSemanticRessources
+from modules.neo4j.PatternsRequest import PatternsRequest
 
-path = "Actor"
-fullMarkers = MarkersList().getActorMarkers()
+path = "Location"
+fullMarkers = MarkersList().getLocationMarkers()
 sampling_trigger = 50000
 
 # ==================================
 #           Markers
 # ==================================
-mkhlr = MarkerEnhancerLegalRoberta(fullMarkers, ['./data/dataQS.csv', './data/evalQS.csv'], path).exec()
+mkhlr = MarkerEnhancerLegalRoberta(fullMarkers, ['./data/evalQS.csv'], path).exec()
 print("mkhlr terminé")
 
 # ==================================
@@ -24,6 +26,8 @@ print("fin de l'évaluation via modèle BERT")
 # ==================================
 #           Requests Neo4j
 # ==================================
-#E_augmented = PatternsRequest().basicRequest(mkhlr.getAugmentedMarkers())
-#E_goldStandard = PatternsRequest().getGoldStandard("location")
-#RuleBasedExtractionEvaluator().evaluate(E_augmented = E_augmented, E_goldStandard= E_goldStandard)
+print("début de l'évaluation via Neo4J")
+E_augmented = PatternsRequest().location(mkhlr.getAugmentedMarkers())
+E_goldStandard = PatternsRequest().getGoldStandard("location")
+RuleBasedExtractionEvaluator().evaluate(E_augmented = E_augmented, E_goldStandard= E_goldStandard, fileName=f"./results/S2/MarkerEnhancer/{path}/Result")
+print("fin de l'évaluation via Neo4J")

@@ -1,9 +1,11 @@
 from itertools import combinations
 import plotly.graph_objects as go
+from math import comb
+import random
 
 class RuleBasedExtractionEvaluator:
 
-    def evaluate(self, type, E_augmented = {}, E_goldStandard = {}, fileName = "test"):
+    def evaluate(self, E_augmented = {}, E_goldStandard = {}, fileName = "test", sampling_trigger = 50000):
         E_goldStandard = set(E_goldStandard)
 
         data = []
@@ -16,7 +18,19 @@ class RuleBasedExtractionEvaluator:
             currentData_precision = []
             currentData_recall = []
 
-            combinaisons = list(combinations(E_augmented.keys(), i))
+            if comb(len(E_augmented), i) < sampling_trigger * 100:
+                combinaisons = list(combinations(E_augmented.keys(), i))
+                if len(combinaisons) > sampling_trigger:
+                    combinaisons = random.sample(combinaisons, sampling_trigger)
+            else:
+                combinaisons_uniques = set()
+                while len(combinaisons_uniques) < sampling_trigger:
+                    combinaison = tuple(random.sample(list(E_augmented.keys()), i))
+                    combinaisons_uniques.add(combinaison)
+
+                # Convertir en liste pour l'affichage
+                combinaisons = list(combinaisons_uniques)
+
             for combinaison in combinaisons:
 
                 merge = set()
@@ -83,9 +97,17 @@ class RuleBasedExtractionEvaluator:
             showlegend=False
         )
 
-        fig.write_image(f"./results/{fileName}.png", format='png', engine='kaleido')
-        fig_recall.write_image(f"./results/{fileName}_recall.png", format='png', engine='kaleido')
-        fig_precision.write_image(f"./results/{fileName}_precision.png", format='png', engine='kaleido')
+        #fig.write_image(f"./results/{fileName}.png", format='png', engine='kaleido')
+        fig_recall.write_image(f"{fileName}_recall.png", format='png', engine='kaleido')
+        fig_precision.write_image(f"{fileName}_precision.png", format='png', engine='kaleido')
+
+        #éléments non trouvés
+        merge = set()
+        for element in E_augmented:
+            merge = merge | set(E_augmented[element])
+
+        not_found = E_goldStandard - merge
+        print(not_found)
 
         return
 
