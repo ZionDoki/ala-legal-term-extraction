@@ -21,8 +21,8 @@ class MarkerEnhancerLegalRoberta:
                         self.sentenceStorage[element].add(sentence['sentence'])
 
     def exec(self):
-        tokenizer = AutoTokenizer.from_pretrained("joelito/legal-french-roberta-large")
-        model = AutoModelForMaskedLM.from_pretrained("joelito/legal-french-roberta-large")
+        tokenizer = AutoTokenizer.from_pretrained("joelito/legal-french-camembert-large")
+        model = AutoModelForMaskedLM.from_pretrained("joelito/legal-french-camembert-large")
 
         for marker, sentences in self.sentenceStorage.items():
             for sentence in sentences:
