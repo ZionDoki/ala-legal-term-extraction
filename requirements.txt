@@ -46,8 +46,6 @@ cftime==1.6.3
 chardet==5.2.0
 charset-normalizer==3.3.2
 chex==0.1.85
-# Editable Git install with no remote (chirp==0.1.0)
--e /gpfs7kw/linkhome/idris/softmgr/softmgr01/MS/perch
 click==8.1.7
 click-plugins==1.1.1
 cligj==0.7.2

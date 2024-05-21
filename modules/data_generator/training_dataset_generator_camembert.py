@@ -16,6 +16,7 @@ with open('../../data/dataQS.json', 'r', encoding='utf-8') as f:
     global_output = []
 
     for index, (sentence, annot) in enumerate(data.items()):
+        sentence = sentence.strip()
         sentence_output = {
             'id': f"train_{index}",
             'text': sentence,
@@ -31,8 +32,8 @@ with open('../../data/dataQS.json', 'r', encoding='utf-8') as f:
                 for start_index in find_all_occurrences(sentence, span):
                     end_index = start_index + len(span)
                     sentence_output['tags'].append({
+                        "start": start_index if start_index == 0 else start_index-1,
                         "end": end_index,
-                        "start": start_index,
                         "tag": tag
                     })
                     
