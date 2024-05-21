@@ -172,8 +172,10 @@ models/Miqu-1-70b/*
 !models/Miqu-1-70b/.gitkeep
 models/Fine-tuned_Miqu-1-70b/*
 !models/Fine-tuned_Miqu-1-70b/.gitkeep
-models/CamemBERT-large/*
-!models/CamemBERT-large/.gitkeep
+models/CamemBERT-base/*
+!models/CamemBERT-base/.gitkeep
+models/Fine-tuned_CamemBERT-base/*
+!models/Fine-tuned_CamemBERT-base/.gitkeep
 
 modules/llm/Mixtral-8x7b/results/*
 modules/llm/Mixtral-8x7b/.lock_preprocessing
