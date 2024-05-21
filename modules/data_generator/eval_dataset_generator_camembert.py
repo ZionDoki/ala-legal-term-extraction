@@ -16,7 +16,7 @@ with open('../../data/evalQS.json', 'r', encoding='utf-8') as f:
     global_output = []
 
     for index, (sentence, annot) in enumerate(data.items()):
-        sentence = sentence.strip()
+        span = sentence.strip()
         sentence_output = {
             'id': f"eval_{index}",
             'text': sentence,
@@ -29,6 +29,7 @@ with open('../../data/evalQS.json', 'r', encoding='utf-8') as f:
                 continue
         
             for span in spans:
+                span = span.strip()
                 for start_index in find_all_occurrences(sentence, span):
                     end_index = start_index + len(span)
                     sentence_output['tags'].append({

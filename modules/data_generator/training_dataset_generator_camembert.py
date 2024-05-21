@@ -29,6 +29,7 @@ with open('../../data/dataQS.json', 'r', encoding='utf-8') as f:
                 continue
             
             for span in spans:
+                span = span.strip()
                 for start_index in find_all_occurrences(sentence, span):
                     end_index = start_index + len(span)
                     sentence_output['tags'].append({
