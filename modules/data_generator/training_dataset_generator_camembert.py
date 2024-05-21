@@ -1,50 +1,43 @@
 import json
-import pandas as pd
-import importlib
+import jsonlines
+allowed_tokens = ["action", "actor", "artifact", "condition", "location", "modality", "reference", "time"]
 
-spec = importlib.util.spec_from_file_location("utils", "../llm/utils.py")
-utils = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(utils)
+def find_all_occurrences(text, phrase):
+    start = 0
+    while True:
+        start = text.find(phrase, start)
+        if start == -1: return
+        yield start
+        start += len(phrase)  # déplacez start après cette occurrence pour trouver la suivante
 
-data = pd.read_csv('../../data/dataQS.csv', delimiter=',', low_memory=False, encoding='utf-8')
 
-output = {}
+with open('../../data/dataQS.json', 'r', encoding='utf-8') as f:
+    data = json.load(f)
+    global_output = []
 
-# Converting the original CSV and grouping by sentence
-for index, row in data.iterrows():
+    for index, (sentence, annot) in enumerate(data.items()):
+        sentence_output = {
+            'id': f"train_{index}",
+            'text': sentence,
+            'tags': []
+        }
 
-    if type(row['content']) == float:
-        print(f"The row {index} has a float value")
-        continue
+        for tag, spans in annot.items():
 
-    if row['sentence'] not in output.keys():
-        output[row['sentence']] = {}
+            if tag not in allowed_tokens:
+                continue
+            
+            for span in spans:
+                for start_index in find_all_occurrences(sentence, span):
+                    end_index = start_index + len(span)
+                    sentence_output['tags'].append({
+                        "end": end_index,
+                        "start": start_index,
+                        "tag": tag
+                    })
+                    
+        global_output.append(sentence_output)
 
-    if row['concept'] not in output[row['sentence']]:
-        output[row['sentence']][row['concept']] = []
-
-    output[row['sentence']][row['concept']].append(row['content'])
-
-    if row['content'] not in row['sentence']:
-        print(f"The row {index + 2} is not a part of the sentence : {row['content']}")
-
-# Create the fine-tuned dataset
-filter = ["action", "actor", "artifact", "condition", "location", "modality", "reference", "time"]
-
-input_for_finetuned = []
-output_for_finetuned = []
-
-for sentence in output:
-
-    temp_output = {}
-
-    for concept in output[sentence]:
-        if concept in filter:
-            temp_output[concept] = output[sentence][concept]
-
-    input_for_finetuned.append(f'<s> [INST] {utils.get_pre_prompt_zero_shot()} [/INST]\nUser: {sentence}\nAssistant: ')
-    output_for_finetuned.append(f'{json.dumps(temp_output, ensure_ascii=False)} </s>')
-
-finetuned_dataset = {'input': input_for_finetuned, 'output': output_for_finetuned}
-df = pd.DataFrame(finetuned_dataset)
-df.to_csv('../../data/finetuned_dataset.csv', index=False)
+    with jsonlines.open('../../data/annotations.train.jsonlines', mode='w') as writer:
+        for item in global_output:
+            writer.write(item)

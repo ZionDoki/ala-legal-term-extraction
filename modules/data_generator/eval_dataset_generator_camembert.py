@@ -1,7 +1,6 @@
 import json
 import jsonlines
-import pandas as pd
-
+allowed_tokens = ["action", "actor", "artifact", "condition", "location", "modality", "reference", "time"]
 
 def find_all_occurrences(text, phrase):
     start = 0
@@ -12,26 +11,32 @@ def find_all_occurrences(text, phrase):
         start += len(phrase)  # déplacez start après cette occurrence pour trouver la suivante
 
 
-with open('config.json', 'r', encoding='utf-8') as f:
+with open('../../data/evalQS.json', 'r', encoding='utf-8') as f:
     data = json.load(f)
     global_output = []
 
     for index, (sentence, annot) in enumerate(data.items()):
         sentence_output = {
-            'id': f"train_{index}",
+            'id': f"eval_{index}",
             'text': sentence,
             'tags': []
         }
 
         for tag, spans in annot.items():
+
+            if tag not in allowed_tokens:
+                continue
+        
             for span in spans:
-                occurrences = find_all_occurrences(sentence, span)
-                for (start_index, end_index) in occurrences:
+                for start_index in find_all_occurrences(sentence, span):
+                    end_index = start_index + len(span)
                     sentence_output['tags'].append({
                         "end": end_index,
                         "start": start_index,
                         "tag": tag
                     })
+                    
+        global_output.append(sentence_output)
 
     with jsonlines.open('../../data/annotations.eval.jsonlines', mode='w') as writer:
         for item in global_output:
