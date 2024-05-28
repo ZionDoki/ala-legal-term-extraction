@@ -66,7 +66,7 @@ class MarkerEnhancerSemanticRessources:
         return self.augmentedMarkers
 
     def getFullMarkers(self):
-        return self.fullMarkers
+        return set(self.fullMarkers)
 
     def getOtherLemma(self, lemma, df):
         resultats = df.loc[df[0] == lemma]
@@ -84,3 +84,9 @@ class MarkerEnhancerSemanticRessources:
             mySet2.remove(lemma)
 
         return list(mySet2)
+
+    def getAugmentedMarkersWithoutDoublon(self):
+        augmentedMarkersWithoutDoublon = set()
+        for key, value in self.augmentedMarkers.items():
+            augmentedMarkersWithoutDoublon.update(list(value))
+        return augmentedMarkersWithoutDoublon

@@ -88,3 +88,9 @@ class MarkerEnhancerLegalRoberta:
 
     def getFullMarkers(self):
         return self.fullMarkers
+
+    def getAugmentedMarkersWithoutDoublon(self):
+        augmentedMarkersWithoutDoublon = set()
+        for key, value in self.augmentedMarkers.items():
+            augmentedMarkersWithoutDoublon.update(list(value))
+        return augmentedMarkersWithoutDoublon

@@ -33,3 +33,6 @@ class MarkersList:
     def getReasonMarkers(self):
         return ["visé", "visée", "visées", "prévues", "prévue", "servant", "afin de", "en vue de", "en vue d'",
                 "à effet"]
+
+    def getArtifactMarkers(self):
+        return ["équipements", "embrayage", "taxe", "taxes", "avertissement", "délai", "delais", "autorisations", "cours"]
