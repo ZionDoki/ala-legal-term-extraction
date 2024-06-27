@@ -35,4 +35,29 @@ class MarkersList:
                 "à effet"]
 
     def getArtifactMarkers(self):
-        return ["équipements", "embrayage", "taxe", "taxes", "avertissement", "délai", "delais", "autorisations", "cours"]
+        return ["équipements", "embrayage", "taxe", "taxes", "avertissement", "délai", "delais", "autorisations",
+                "cours"]
+
+    def getReferenceMarkers(self):
+        return ["disposition", "loi", "règlement", "règlements", "arrêté", "article", "paragraphe", "dispositions",
+                "alinéa", "mémorial"]
+
+    def getViolationMarkers(self):
+        return ["infractions", "contraventions", "délit", "infraction", "délits", "contravention"]
+
+    def getSituationMarkers(self):
+        return ["exécution", "réduction", "délivrance", "contrôle", "publication", "usage", "accord", "paiement",
+                "action", "demande", "refus", "autorisations", "équipement", "protection", "conception", "affectation",
+                "appréciation", "stationnement", "ivresse", "examen", "prise", "emprise", "validité", "transcription",
+                "instruction", "qualification", "emprisonnement", "opérations", "route", "circulation", "limitations",
+                "élimination", "mise", "report", "analyse", "détermination", "dédommagement", "attribution",
+                "réception", "envoi", "introduction", "exercice", "honorabilité", "direction", "gestion",
+                "reconstitution", "option", "surveillance", "ouverture", "composition", "constatation", "décision",
+                "indication", "participation", "procédure", "transports", "aménagement", "transport", "dépassement",
+                "vérification", "détention", "accès", "tension", "inscription", "cours", "contrôles", "diligence",
+                "liquidation", "identification", "location", "attributions", "service", "distribution", "pression",
+                "façon", "mesures", "illustrations", "dégradation", "sénescence", "adaptation"]
+
+    def getSanctionMarkers(self):
+        return ["avertissement", "condamnation", "amende", "peine", "restriction", "suspension", "taxes", "retrait",
+                "emprisonnement", "peines", "avertissements", "interdiction", "peines"]

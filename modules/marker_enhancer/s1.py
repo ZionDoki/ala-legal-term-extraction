@@ -46,7 +46,7 @@ class MarkerEnhancerSemanticRessources:
         df = pd.concat([df1, df2])
 
         for key, element in scores.items():
-            top = [x[0] for x in (sorted(element.items(), key=lambda x: x[1], reverse=True)[:5])]
+            top = [x[0] for x in (sorted(element.items(), key=lambda x: x[1], reverse=True)[:top_setting])]
 
             mergingList = []
             for new_marker in top:
