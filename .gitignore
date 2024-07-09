@@ -176,6 +176,10 @@ models/CamemBERT-base/*
 !models/CamemBERT-base/.gitkeep
 models/Fine-tuned_CamemBERT-base/*
 !models/Fine-tuned_CamemBERT-base/.gitkeep
+models/LegalCamemBERT-base/*
+!models/LegalCamemBERT-base/.gitkeep
+models/Fine-tuned_LegalCamemBERT-base/*
+!models/Fine-tuned_LegalCamemBERT-base/.gitkeep
 
 modules/llm/Mixtral-8x7b/results/*
 modules/llm/Mixtral-8x7b/.lock_preprocessing
