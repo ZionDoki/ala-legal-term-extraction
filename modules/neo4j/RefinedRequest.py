@@ -30,7 +30,7 @@ class RefinedRequest:
         elif concept == "artifact":
             refinedOutput = self.artifact(wordsIds)
         elif concept == "condition":
-            refinedOutput = self.condition(wordsIds)
+            refinedOutput = self.condition(wordsIds, sentence_id)
         elif concept == "location":
             refinedOutput = self.location(wordsIds)
         elif concept == "modality":
@@ -50,7 +50,7 @@ class RefinedRequest:
             and w.id in $array
             with c as constituent
             match (constituent)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             ''',
             array=list(wordsIds)
         )
@@ -64,7 +64,7 @@ class RefinedRequest:
             and w.id in $array
             with c as constituent
             match (constituent)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             ''',
             array=list(wordsIds)
         )
@@ -78,13 +78,14 @@ class RefinedRequest:
             and w.id in $array
             with c as constituent
             match (constituent)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             ''',
             array=list(wordsIds)
         )
         return set([record[0] for record in nodes.records])
 
-    def condition(self, wordsIds):
+    def condition(self, wordsIds, sentence_id):
+        sentence_id = str(sentence_id) + "."
         nodes = self.driver.execute_query(
             '''
             match (c:Constituent)-[:CONSREL*..]->(w:Word)
@@ -92,7 +93,7 @@ class RefinedRequest:
             and c.type in ["Srel", "PP"]
             with c as constituent
             match (constituent)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             
             UNION
             
@@ -101,7 +102,7 @@ class RefinedRequest:
             and c.type in ["Ssub"]
             with c as constituent
             match (constituent)-[:CONSREL]->(w:Word)
-            return w.id
+            return distinct w.id
             
             UNION
                                 
@@ -114,9 +115,11 @@ class RefinedRequest:
             and c2.type in ["VPpart", "VPinf"]
             with c2 as constituent
             match (constituent)-[:CONSREL]->(w:Word)
-            return w.id
+            where w.id starts with $sentence_id
+            return distinct w.id
             ''',
-            array=list(wordsIds)
+            array=list(wordsIds),
+            sentence_id=sentence_id
         )
         return set([record[0] for record in nodes.records])
 
@@ -128,7 +131,7 @@ class RefinedRequest:
             and w.id in $array
             with c as constituent
             match (constituent)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             ''',
             array=list(wordsIds)
         )
@@ -142,14 +145,14 @@ class RefinedRequest:
             and w.id in $array
             with c as constituent
             match (constituent)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             
             UNION
                 
             match (c:Constituent)-[:CONSREL]->(w:Word)
             where c.type = "SENT"
             and w.id in $array
-            return w.id
+            return distinct w.id
             ''',
             array=list(wordsIds)
         )
@@ -163,7 +166,7 @@ class RefinedRequest:
             and w.id in $array
             with c as constituent
             match (constituent)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             
             UNION
             
@@ -172,7 +175,7 @@ class RefinedRequest:
             where w.id in $array 
             with c1 as c1
             match (c1)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             ''',
             array=list(wordsIds)
         )
@@ -186,7 +189,7 @@ class RefinedRequest:
             and w.id in $array
             with c as constituent
             match (constituent)-[:CONSREL*..]->(w:Word)
-            return w.id
+            return distinct w.id
             ''',
             array=list(wordsIds)
         )
@@ -198,7 +201,7 @@ class RefinedRequest:
             match (c:Concept)--(w:Word)
             where toInteger(split(w.id, '.')[0]) > 206
             and c.type = $type
-            return w.id
+            return distinct w.id
             ''',
             type=type
         )
@@ -242,3 +245,17 @@ class RefinedRequest:
             sentence_id=f"{sentence_id}."
         )
         return listSingleToken.records[0][0]
+
+    def getSpan(self, wordsIds):
+        nodes = self.driver.execute_query(
+            '''
+            MATCH (w:Word)
+            where w.id in $array
+            with w
+            ORDER BY toInteger(split(w.id, '.')[0]) ASC, toInteger(split(w.id, '.')[1]) ASC, toInteger(split(w.id, '.')[2]) ASC
+            MATCH (w)
+            RETURN REDUCE(s = '', word IN COLLECT(w) | s + ' ' + word.text) AS fullSentence
+            ''',
+            array=wordsIds
+        )
+        return " ".join([record[0] for record in nodes.records])
