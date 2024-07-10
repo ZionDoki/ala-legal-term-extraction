@@ -160,29 +160,13 @@ cython_debug/
 .idea/
 
 temp
-models/Mixtral-8x7B-Instruct-v0.1/*
-!models/Mixtral-8x7B-Instruct-v0.1/.gitkeep
-models/Mistral-7B-Instruct-v0.2/*
-!models/Mistral-7B-Instruct-v0.2/.gitkeep
-models/Fine-tuned_Mixtral-8x7b/*
-!models/Fine-tuned_Mixtral-8x7b/.gitkeep
-models/Fine-tuned_Mistral-7B/*
-!models/Fine-tuned_Mistral-7B/.gitkeep
-models/Miqu-1-70b/*
-!models/Miqu-1-70b/.gitkeep
-models/Fine-tuned_Miqu-1-70b/*
-!models/Fine-tuned_Miqu-1-70b/.gitkeep
-models/CamemBERT-base/*
-!models/CamemBERT-base/.gitkeep
-models/Fine-tuned_CamemBERT-base/*
-!models/Fine-tuned_CamemBERT-base/.gitkeep
-models/LegalCamemBERT-base/*
-!models/LegalCamemBERT-base/.gitkeep
-models/Fine-tuned_LegalCamemBERT-base/*
-!models/Fine-tuned_LegalCamemBERT-base/.gitkeep
+models/
+!models/download_model.py
+
 
 modules/llm/Mixtral-8x7b/results/*
 modules/llm/Mixtral-8x7b/.lock_preprocessing
 modules/llm/Mistral-7b/results/*
 modules/llm/Miqu-1-70b/results/*
-modules/camembert/models/*
+modules/bert/models
+modules/hybrid/models
